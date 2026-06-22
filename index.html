@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>蛇蛇抢地盘</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="desktop-shell">
+      <aside class="side-panel left-panel" aria-label="账号与活动">
+        <section class="account-card">
+          <div class="avatar">S</div>
+          <div>
+            <span>游客玩家</span>
+            <strong>街区新人</strong>
+          </div>
+          <button id="loginButton" type="button">登录</button>
+        </section>
+
+        <section class="side-card">
+          <div class="card-title">
+            <span>每日任务</span>
+            <strong>2/4</strong>
+          </div>
+          <ul class="task-list">
+            <li><span>完成 1 局挑战</span><strong>+80</strong></li>
+            <li><span>圈地 3 次</span><strong>+120</strong></li>
+            <li><span>占地超过 35%</span><strong>皮肤碎片</strong></li>
+          </ul>
+          <button id="claimButton" type="button">领取奖励</button>
+        </section>
+
+        <section class="side-card event-card">
+          <p class="eyebrow">限时主题赛</p>
+          <h2>涂鸦夜战</h2>
+          <span>最后 10 秒高价值能量点刷新，适合翻盘冲榜。</span>
+          <button id="eventButton" type="button">查看赛程</button>
+        </section>
+      </aside>
+
+      <main class="app">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">30 秒轻竞技</p>
+            <h1>蛇蛇抢地盘</h1>
+          </div>
+          <button id="shareButton" type="button" aria-label="复制战绩">战绩</button>
+        </header>
+
+        <section class="scoreboard" aria-label="对局数据">
+          <div>
+            <span>时间</span>
+            <strong id="time">30.0</strong>
+          </div>
+          <div>
+            <span>占地</span>
+            <strong id="territory">0%</strong>
+          </div>
+          <div>
+            <span>分数</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span>连圈</span>
+            <strong id="combo">0</strong>
+          </div>
+        </section>
+
+        <section class="arena-wrap" aria-label="游戏区域">
+          <canvas id="game" width="560" height="560"></canvas>
+          <div id="toast" class="toast" aria-live="polite"></div>
+          <div id="overlay" class="overlay">
+            <div class="overlay-copy">
+              <p class="eyebrow">涂鸦街区</p>
+              <h2 id="overlayTitle">圈地，抢分，最后 5 秒翻盘</h2>
+              <p id="overlayText">吃能量点变长，绕回自己的颜色即可圈地。撞到对手会掉身体和地盘，但不会立刻出局。</p>
+            </div>
+            <button id="startButton" type="button">开始抢地</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="玩法设置">
+          <label>
+            地图
+            <select id="mapSelect">
+              <option value="square">标准街区</option>
+              <option value="maze">迷宫巷道</option>
+              <option value="pool">中心广场</option>
+            </select>
+          </label>
+          <label>
+            皮肤
+            <select id="skinSelect">
+              <option value="lime">青柠喷漆</option>
+              <option value="bubble">泡泡粉蓝</option>
+              <option value="ember">橙红火花</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="records" aria-label="今日排行">
+          <div>
+            <span>今日占地王</span>
+            <strong id="recordArea">0%</strong>
+          </div>
+          <div>
+            <span>最高击败</span>
+            <strong id="recordKills">0</strong>
+          </div>
+          <div>
+            <span>最大翻盘</span>
+            <strong id="recordSwing">0%</strong>
+          </div>
+        </section>
+
+        <section class="rules" aria-label="得分规则">
+          <strong>得分规则</strong>
+          <span>能量点 +15，道具 +40，圈地按格数加分，连圈有额外奖励，撞到对手会扣分并掉地盘。</span>
+        </section>
+
+        <section class="controls" aria-label="游戏控制">
+          <button id="boostButton" type="button">加速</button>
+          <button id="pauseButton" type="button">暂停</button>
+          <button id="restartButton" type="button">重开</button>
+        </section>
+
+        <section class="touch-pad" aria-label="触屏方向控制">
+          <button data-dir="up" type="button" aria-label="向上">↑</button>
+          <button data-dir="left" type="button" aria-label="向左">←</button>
+          <button data-dir="down" type="button" aria-label="向下">↓</button>
+          <button data-dir="right" type="button" aria-label="向右">→</button>
+        </section>
+      </main>
+
+      <aside class="side-panel right-panel" aria-label="排行与广告">
+        <section class="side-card rank-card">
+          <div class="card-title">
+            <span>区域排名</span>
+            <strong>华东区</strong>
+          </div>
+          <ol class="rank-list">
+            <li><span>喷漆小王</span><strong>72%</strong></li>
+            <li><span>巷口猎手</span><strong>64%</strong></li>
+            <li><span>游客玩家</span><strong id="sideRankScore">0%</strong></li>
+            <li><span>夜跑蛇蛇</span><strong>41%</strong></li>
+          </ol>
+        </section>
+
+        <section class="ad-card">
+          <span>广告位</span>
+          <strong>复活券补给站</strong>
+          <p>结算后可放激励广告入口，不影响对局公平。</p>
+        </section>
+
+        <section class="ad-card secondary">
+          <span>皮肤活动</span>
+          <strong>霓虹尾迹上新</strong>
+          <p>仅改变外观，不提供局内数值优势。</p>
+        </section>
+      </aside>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
