@@ -1,14 +1,14 @@
-# 蛇蛇抢地盘
+# Snake
 
-一个基于 H5 的轻竞技贪吃蛇占地盘小游戏原型。玩家通过移动、吃能量点、闭合区域来占领地盘，并在短局倒计时内争取更高占地率和分数。
+An H5 snake territory game prototype. The project includes the playable web prototype and the product requirements document.
 
-## 项目内容
+## Contents
 
-- `index.html`：网页入口
-- `styles.css`：页面与游戏 UI 样式
-- `script.js`：游戏交互与核心逻辑
-- `PRD-蛇蛇抢地盘.md`：产品需求文档
+- `index.html`: web entry
+- `styles.css`: page and game UI styles
+- `script.js`: game interaction and core logic
+- `PRD-蛇蛇抢地盘.md`: product requirements document
 
-## 本地预览
+## Preview
 
-直接在浏览器中打开 `index.html` 即可体验网页端原型。
+Open `index.html` in a browser to try the prototype locally.
